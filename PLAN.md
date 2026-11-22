@@ -7,11 +7,21 @@ As of 2026-11-22. Covers what makes the site run after launch: the contact form,
 - Newsletter: MailerLite.
 - Photos: the center pastes Google Drive links into the content Sheet and the site loads them directly.
 
+## Where we left off (2026-11-22)
+
+- **Done:** the Drive folder "HOTC Website" is created and shared with yourrecipe4healing@gmail.com as Editor (checklist 1.1–1.2).
+- **Done:** the contact script is deployed and its URL is in `FORM_ENDPOINT` (commit 1331749, pushed).
+- **Next step:** checklist 1.3, set the `Photos` subfolder to "Anyone with the link can view".
+- **Then:** 2.4, send a test message from the live site and check the email and the `Contact` row. Then part 3, the content Sheet.
+- **Still open:** whether to delete the unused `assets/img/AI-Enhanced-I'Lexsis&Cherie.webp` and `assets/img/Screenshot_20220929-142344_4.webp`.
+
+Walkthroughs go one step at a time: give one step, then wait for Mack to say it's done.
+
 ## Status
 
 | Piece | Code | Waiting on |
 |---|---|---|
-| Contact form | Done: `apps-script/Code.gs`, `initForms()` in `js/main.js` | Mack deploys the script and fills in `FORM_ENDPOINT` |
+| Contact form | Done: `apps-script/Code.gs`, `initForms()` in `js/main.js`. Deployed, URL in `FORM_ENDPOINT` | Test from the live site (2.4) |
 | Newsletter | Done: `NEWSLETTER_ENDPOINT` in `js/main.js` | MailerLite account and a sender address on their domain |
 | Editable content (photos, text, events, board, announcement, videos) | Done: `js/content.js`, `apps-script/ContentSetup.gs` | Mack builds the Sheet and pastes the published links into `CONTENT_CSV` |
 | Domain | Not started | GoDaddy access |
