@@ -11,8 +11,10 @@ As of 2026-11-22. Covers what makes the site run after launch: the contact form,
 
 - **Done:** the Drive folder "HOTC Website" is created and shared with yourrecipe4healing@gmail.com as Editor (checklist 1.1–1.2).
 - **Done:** the contact script is deployed and its URL is in `FORM_ENDPOINT` (commit 1331749, pushed).
-- **Next step:** checklist 1.3, set the `Photos` subfolder to "Anyone with the link can view".
-- **Then:** 2.4, send a test message from the live site and check the email and the `Contact` row. Then part 3, the content Sheet.
+- **Done (2026-11-28):** the `Photos` subfolder is set to "Anyone with the link can view" (1.3).
+- **Moved to 2026-11-29:** 2.4, the contact form test. Mack sends a test message from the live site during the call with the client, then checks the email and the `Contact` row.
+- **Done (2026-11-29):** the content Sheet "HOTC Website Content" is built in the HOTC Website folder, and all six tabs are published as CSV, with their links in `CONTENT_CSV` (3.1–3.2).
+- **Next step:** 3.3, test it on the live site once the links are pushed: a photo in a slot, a future event and a past event.
 - **Still open:** whether to delete the unused `assets/img/AI-Enhanced-I'Lexsis&Cherie.webp` and `assets/img/Screenshot_20220929-142344_4.webp`.
 
 Walkthroughs go one step at a time: give one step, then wait for Mack to say it's done.
@@ -79,8 +81,15 @@ Page layout, colors, new pages and any wording not listed above stay with the de
 
 ### 6. Handoff
 1. Transfer ownership of the Drive folder and both Sheets to the center's account.
-2. Signed in as the center, redeploy the contact script and put the new URL in `FORM_ENDPOINT`. A web app runs as whoever deployed it.
-3. Write the one-page client guide: changing a photo, adding an event, the announcement banner, sending a newsletter, where form messages go, and who to contact for anything else.
+   - Transferring a folder doesn't transfer the files inside it: each file stays owned by whoever uploaded it. Photos the center uploaded are already theirs. Any file Mack uploaded must be transferred too (select them all in Drive and change the owner in one go), or deleting it from Mack's Drive later removes it from the site and that spot falls back to the built-in photo.
+   - Gmail-to-Gmail transfers are requests: the center has to accept before ownership moves.
+   - What survives the transfer: file IDs, links and sharing settings don't change, so photo links and "Anyone with the link" on `Photos` keep working. The content Sheet's published CSV links should too (publishing belongs to the file), but check this in step 4 below.
+2. Signed in as the center, redeploy the contact script, approve the permissions prompt, and put the new URL in `FORM_ENDPOINT`. The script moves with the Sheet, but the old deployment keeps running as Mack and sending from Mack's Gmail until this is done.
+3. Write the one-page client guide: changing a photo, adding an event, the announcement banner, sending a newsletter, where form messages go, and who to contact for anything else. Include which photo spots are wide and which are tall: a new photo is cropped to the spot's shape from the center, and a few spots have a crop position tuned to their current photo. Adding or removing spots and fixing a crop are developer changes.
+4. Check, then step back:
+   - Open the live site and confirm photos and events from the content Sheet still show.
+   - Send a test contact message and confirm the email arrives and a row appears in `Contact`.
+   - Remove Mack's access only after both work.
 
 ## Instagram (@heartofthecity989)
 
@@ -92,7 +101,7 @@ Linked in the header, the footer and on the Contact page. Checked 2026-11-22:
 - No Instagram feed on the site: the simple feed API was shut down in Dec 2024, and the account rarely posts.
 
 ## Needed from the center
-- [ ] Their Google account, to share the folder
+- [x] Their Google account, to share the folder (yourrecipe4healing@gmail.com, shared 2026-11-22)
 - [ ] A domain email address for the newsletter, or permission to set one up
 - [ ] GoDaddy access, for the DNS records
 - [ ] An updated Instagram bio, and new posts

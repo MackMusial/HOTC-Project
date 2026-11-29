@@ -10,12 +10,12 @@
  * CSVs, so edits show on the site within about 5 minutes.
  */
 const CONTENT_CSV = {
-  photos: "",
-  text: "",
-  announcement: "",
-  events: "",
-  board: "",
-  videos: "",
+  photos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=434926287&single=true&output=csv",
+  text: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=335253612&single=true&output=csv",
+  announcement: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=1789839558&single=true&output=csv",
+  events: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=2123102236&single=true&output=csv",
+  board: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=876251716&single=true&output=csv",
+  videos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe0mqWeshSgIeK5DQUKe1j0Yr2R57k7q5P69DZtbZPhMITye_LUroO9xNrMM5zYZQ6QPH2GQIPP68I/pub?gid=1154385837&single=true&output=csv",
 };
 
 /* ---------- helpers ---------- */
