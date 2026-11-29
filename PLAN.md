@@ -12,12 +12,21 @@ As of 2026-11-22. Covers what makes the site run after launch: the contact form,
 - **Done:** the Drive folder "HOTC Website" is created and shared with yourrecipe4healing@gmail.com as Editor (checklist 1.1–1.2).
 - **Done:** the contact script is deployed and its URL is in `FORM_ENDPOINT` (commit 1331749, pushed).
 - **Done (2026-11-28):** the `Photos` subfolder is set to "Anyone with the link can view" (1.3).
-- **On the next call with the client:** 2.4, the contact form test. Mack sends a test message from the live site during the call, then checks the email and the `Contact` row.
+- **On the next call with the client:** the center redeploys the contact script from their own account, so form emails come from yourrecipe4healing@gmail.com instead of Mack's Gmail (step 6.2, done early). Then 2.4, the contact form test.
+  - **During the call:** the center signs in on their computer, and Mack guides them through Extensions > Apps Script > Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone), including the permissions prompt. Mack puts the new URL in `FORM_ENDPOINT` and pushes, sends a test message from the live site, then checks the email and the `Contact` row.
+  - **After it works:** archive Mack's old deployment (Deploy > Manage deployments) so the old URL stops sending from Mack's Gmail.
 - **Done (2026-11-29):** the content Sheet "HOTC Website Content" is built in the HOTC Website folder, and all six tabs are published as CSV, with their links in `CONTENT_CSV` (3.1–3.2).
 - **Done (2026-11-29):** 3.3 tested on the live site: a Drive photo replaced the home-learn slot, a future event showed, a past event stayed hidden, and the test content was removed. Updates took a few minutes to appear, because Google refreshes the published copy on its own schedule.
 - **Done (2026-11-29):** Announcement, Text, Board and Videos tested on the live site and all work. Only single-video YouTube links work (Mack chose not to support playlists).
-- **Test content left in the Sheet on purpose** to demo on the client call: an Announcement row ("Test announcment"), the home tagline ("Test-Tagline"), two Board rows (Test Person, Second Tester) and a test video. **After the call, clear it:** delete those rows, clear the tagline, and leave the example announcement row with Show unticked.
-- **Next step:** on the client call, demo the Sheet, run 2.4, and ask for the blockers for parts 4 and 5 (a domain email and GoDaddy access). Then clean up the test content.
+- **Test content left in the Sheet on purpose** to demo on the client call: an Announcement row ("Test announcment"), the home tagline ("Test-Tagline"), two Board rows (Test Person, Second Tester), a test video, and three Events rows (Test Event, Old Test Event, and "New Year" on 2027-01-01 unless that one is real). **After the call, clear it:** delete those rows, clear the tagline, and leave the example announcement row with Show unticked.
+- **Done (2026-11-29):** ownership of the HOTC Website folder and the files in it transferred to yourrecipe4healing@gmail.com, and the center accepted (6.1). All six published content CSV links still load after the transfer.
+- **In progress (2026-11-29, stopped mid-call):** the center redeploying the contact script. What we found:
+  - The "HOTC Website Inbox" Sheet is **not in the HOTC Website folder**, so it was probably **not transferred** and is probably still only in Mack's Drive. The "Owner" check earlier was probably done on the Content Sheet. **Resume here:** Mack searches his Drive for "Inbox" to find it, then shares it with the center as Editor (or transfers it).
+  - Cherie's Chromebook browser was signed in to the wrong Google account, which caused "Sorry, unable to open the file at this time" when she opened Apps Script. Use an Incognito window signed in only as yourrecipe4healing@gmail.com.
+  - Her Apps Script dashboard (script.google.com/home) shows only one project: the Content Sheet's `setupContentSheet` script. Don't deploy that one.
+  - The current contact form deployment still works (checked: the web app URL responds normally).
+  - Remaining steps: open the Inbox Sheet in Incognito as the center > Extensions > Apps Script (code with `NOTIFY_EMAIL`) > Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone) > approve > send Mack the URL for `FORM_ENDPOINT` > push > test from the live site > archive Mack's old deployment.
+- **Next step:** on the client call, demo the Sheet, have the center redeploy the contact script, run 2.4, and ask for the blockers for parts 4 and 5 (a domain email and GoDaddy access). Then clean up the test content.
 - **Still open:** whether to delete the unused `assets/img/AI-Enhanced-I'Lexsis&Cherie.webp` and `assets/img/Screenshot_20220929-142344_4.webp`.
 
 Walkthroughs go one step at a time: give one step, then wait for Mack to say it's done.
@@ -26,7 +35,7 @@ Walkthroughs go one step at a time: give one step, then wait for Mack to say it'
 
 | Piece | Code | Waiting on |
 |---|---|---|
-| Contact form | Done: `apps-script/Code.gs`, `initForms()` in `js/main.js`. Deployed, URL in `FORM_ENDPOINT` | Test from the live site (2.4) |
+| Contact form | Done: `apps-script/Code.gs`, `initForms()` in `js/main.js`. Deployed from Mack's account, URL in `FORM_ENDPOINT` | Next client call: the center redeploys it from their account, then the live-site test (2.4) |
 | Newsletter | Done: `NEWSLETTER_ENDPOINT` in `js/main.js` | MailerLite account and a sender address on their domain |
 | Editable content (photos, text, events, board, announcement, videos) | Done: `js/content.js`, `apps-script/ContentSetup.gs` | Mack builds the Sheet and pastes the published links into `CONTENT_CSV` |
 | Domain | Not started | GoDaddy access |
@@ -47,7 +56,7 @@ Until a link is filled in, every piece falls back to what's in the HTML today, s
 3. Put the URL in `FORM_ENDPOINT` (`js/main.js`).
 4. Test from the live site: the email reaches yourrecipe4healing@gmail.com and a row appears in `Contact`.
 
-Emails send from Mack's Gmail with the visitor as reply-to, and the email body says it came from the website.
+Emails send from whichever account deployed the script, with the visitor as reply-to, and the email body says it came from the website. That's Mack's Gmail until the center redeploys it on the next client call.
 
 ### 3. Editable content: "HOTC Website Content" (public)
 1. Create an empty Sheet. Extensions > Apps Script, paste `apps-script/ContentSetup.gs`, run `setupContentSheet`. It builds every tab, the pre-filled photo slots, checkboxes, date pickers and a "How to use" tab.
@@ -83,11 +92,11 @@ Page layout, colors, new pages and any wording not listed above stay with the de
 4. The center then cancels Squarespace. Check nothing else (email, store) depends on it first.
 
 ### 6. Handoff
-1. Transfer ownership of the Drive folder and both Sheets to the center's account.
+1. Transfer ownership of the Drive folder and both Sheets to the center's account. *(Done 2026-11-29 for the folder and the files in it, accepted by the center. The Inbox Sheet is probably outside the folder and still needs checking.)*
    - Transferring a folder doesn't transfer the files inside it: each file stays owned by whoever uploaded it. Photos the center uploaded are already theirs. Any file Mack uploaded must be transferred too (select them all in Drive and change the owner in one go), or deleting it from Mack's Drive later removes it from the site and that spot falls back to the built-in photo.
    - Gmail-to-Gmail transfers are requests: the center has to accept before ownership moves.
    - What survives the transfer: file IDs, links and sharing settings don't change, so photo links and "Anyone with the link" on `Photos` keep working. The content Sheet's published CSV links should too (publishing belongs to the file), but check this in step 4 below.
-2. Signed in as the center, redeploy the contact script, approve the permissions prompt, and put the new URL in `FORM_ENDPOINT`. The script moves with the Sheet, but the old deployment keeps running as Mack and sending from Mack's Gmail until this is done.
+2. Signed in as the center, redeploy the contact script, approve the permissions prompt, and put the new URL in `FORM_ENDPOINT`. The script moves with the Sheet, but the old deployment keeps running as Mack and sending from Mack's Gmail until this is done. Planned for the next client call rather than waiting for handoff. Skip this step if it's already done.
 3. Write the one-page client guide: changing a photo, adding an event, the announcement banner, sending a newsletter, where form messages go, and who to contact for anything else. Include which photo spots are wide and which are tall: a new photo is cropped to the spot's shape from the center, and a few spots have a crop position tuned to their current photo. Adding or removing spots and fixing a crop are developer changes. Videos: only single-video YouTube links work (Share on one video). Playlist links are ignored.
 4. Check, then step back:
    - Open the live site and confirm photos and events from the content Sheet still show.

@@ -1,5 +1,5 @@
 /**
- * Heart of the City — contact form backend (NOT YET DEPLOYED).
+ * Heart of the City — contact form backend.
  * Goes in the private "HOTC Website Inbox" sheet. The newsletter does not use this: it posts
  * straight to MailerLite (see NEWSLETTER_ENDPOINT in js/main.js).
  *

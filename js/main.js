@@ -1,7 +1,7 @@
 /* Heart of the City Development Center — shared header/footer, nav and forms.
    The header and footer live here so all six pages stay in sync: edit them once. */
 
-const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbySRYRLQD_grwI3_xP_kidjH2SHMYKOtRyT350mUSJGHJfuWNJs3AtwTUqyXyyDNMzX/exec";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxuyxw0Tp0sZW-5oX-0dMrNHbBDrFR7w8jiLk6H9APdGoKfegdEhIWdvjk8oCMk-QwlJA/exec";
 
 // TODO(hookup): paste the MailerLite embedded form's action URL here. In MailerLite: Forms > Embedded forms >
 // "Website sign-up" > HTML code, the <form action="..."> value. It looks like
