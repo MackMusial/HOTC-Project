@@ -27,7 +27,7 @@ function setupContentSheet() {
     ["EVENTS tab: one row per event. Past events disappear from the site on their own."],
     ["ANNOUNCEMENT tab: tick Show to put the message in a red banner at the top of every page. Untick it to remove it."],
     ["BOARD tab: one row per board member. The photo link works like the Photos tab."],
-    ["VIDEOS tab: paste a YouTube link. The video section only appears once there is at least one video."],
+    ["VIDEOS tab: open one video on YouTube, click Share > Copy, and paste that link. Playlist links don't work. The video section only appears once there is at least one video."],
     [""],
     ["Please do not rename the tabs, change the first row, or edit the grey columns. The website relies on them."],
     ["Anything else (new pages, layout, wording not listed here): contact the website developer."],
