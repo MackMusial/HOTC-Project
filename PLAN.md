@@ -33,7 +33,7 @@ Walkthroughs go one step at a time: give one step, then wait for Mack to say it'
 
 ## Client change list (2026-11-30 pass)
 
-Done: Founder's Story replaced with the 11/29 version (ribbon-cutting photo with Cherie and a man removed), click-to-open definitions for Learn/Grow/Engage/Heal on About (home "Learn More" buttons open them), Adult Programming services as description boxes like Youth, Youth page no longer calls the program "Your Recipe for Healing", and a "Your Recipe for Healing" YouTube channel section (Youth page) plus YouTube links in the header, footer and Contact page. Home tagline is now "Learn. Grow. Engage. Heal." (the old one is now the YouTube channel's name).
+Done: Founder's Story replaced with the 11/29 version (photos unchanged: Mack chose to keep the ribbon-cutting photo), click-to-open definitions for Learn/Grow/Engage/Heal on About (home "Learn More" buttons open them), Adult Programming services as description boxes like Youth, Youth page no longer calls the program "Your Recipe for Healing", and a "Your Recipe for Healing" YouTube channel section (Youth page) plus YouTube links in the header, footer and Contact page. Home tagline is now "Learn. Grow. Engage. Heal." (the old one is now the YouTube channel's name).
 
 Still open:
 - **Sponsorship form:** the client sent a `file:///media/fuse/drivefs-…` path, which is a file on their Chromebook, not a link. Ask them to put `HOTC_Updated_Sponsorship_Donation_Form.pdf` in the shared Drive folder, then save it over `assets/docs/HOTC-Sponsorship-Form.pdf`.
