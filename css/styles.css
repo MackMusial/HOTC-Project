@@ -223,7 +223,9 @@ p { margin: 0 0 1em; }
 .photo-pair .photo-pair__front { right: 2%; bottom: 2%; width: 44%; aspect-ratio: 4 / 5; object-position: 50% 20%; rotate: 3deg; z-index: 1; }
 @media (max-width: 800px) { .split { grid-template-columns: 1fr; } .split--media-first .split-media { order: 0; } }
 
-@media (max-width: 800px) { .yt-card { position: static; } }
+/* Founder's Story: the photos stay beside the text while reading */
+.split-media.photo-pair { align-self: start; position: sticky; top: 140px; }
+@media (max-width: 800px) { .yt-card, .split-media.photo-pair { position: static; } }
 /* Founder's Story: highlighted lines */
 .founder-pull { font-weight: 600; color: var(--purple-deep); font-size: 1.1rem; border-left: 4px solid var(--red); padding-left: 1rem; }
 
