@@ -16,5 +16,5 @@ Push this folder to a GitHub repo, then Settings > Pages > Deploy from branch > 
 
 ## Finding what's unfinished
 - Search for `[PLACEHOLDER` to find content still needed from the client or the old site.
-- Search for `draft-tag` to find wording written by us that the client should review.
+- Wording we wrote for the client to review: Adult Programming service descriptions, the Learn/Grow/Engage/Heal definitions on About, and the Youth service cards that had no client text. (The on-page draft tags were removed at the client's request.)
 - Search for `TODO(` to find the form hookup.
