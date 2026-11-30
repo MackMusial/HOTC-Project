@@ -18,6 +18,8 @@ const CONTACT = {
   facebookHref: "https://www.facebook.com/p/HOTC-Healing-Hope-Growth-61593542165706/",
   instagram: "@heartofthecity989",
   instagramHref: "https://www.instagram.com/heartofthecity989/",
+  youtube: "Your Recipe for Healing",
+  youtubeHref: "https://youtube.com/@yourrecipe4healing?si=izpkhLndYN2byW-R",
 };
 
 const NAV = [
@@ -53,6 +55,7 @@ const ICONS = {
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+  youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
   menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
 };
 
@@ -89,6 +92,7 @@ function renderLayout() {
         <ul>${navLinks("nav")}</ul>
         <a class="social" href="${CONTACT.facebookHref}" aria-label="Facebook">${icon("facebook")}</a>
         <a class="social" href="${CONTACT.instagramHref}" aria-label="Instagram">${icon("instagram")}</a>
+        <a class="social" href="${CONTACT.youtubeHref}" aria-label="YouTube: Your Recipe for Healing">${icon("youtube")}</a>
         <a class="btn btn--purple" href="contact.html">Contact Us</a>
       </nav>
     </div></div>
@@ -125,6 +129,7 @@ function renderLayout() {
             <li>${icon("globe")} <a href="${CONTACT.websiteHref}">${CONTACT.website}</a></li>
             <li>${icon("facebook")} <a href="${CONTACT.facebookHref}">HOTC: Healing, Hope, &amp; Growth</a></li>
             <li>${icon("instagram")} <a href="${CONTACT.instagramHref}">${CONTACT.instagram}</a></li>
+            <li>${icon("youtube")} <a href="${CONTACT.youtubeHref}">YouTube: ${CONTACT.youtube}</a></li>
           </ul>
         </div>
       </div>
@@ -211,6 +216,17 @@ function initAnimations() {
   document.documentElement.classList.add("js-anim");
 }
 
+/* About: the four core values open to show their definition. A link like about.html#grow opens that one. */
+function initValues() {
+  const open = () => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.matches("details.value-card")) target.open = true;
+  };
+  open();
+  window.addEventListener("hashchange", open);
+}
+
 renderLayout();
 initForms();
+initValues();
 initAnimations();

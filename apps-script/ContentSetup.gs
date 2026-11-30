@@ -47,8 +47,7 @@ function setupContentSheet() {
     ["home-collage-4", "Home: second photo collage, left", "", ""],
     ["home-collage-5", "Home: second photo collage, middle", "", ""],
     ["home-collage-6", "Home: second photo collage, right", "", ""],
-    ["about-founder-front", "About: Founder's Story, small front photo (Cherie and I'Lexsis)", "", ""],
-    ["about-founder-back", "About: Founder's Story, larger photo behind it", "", ""],
+    ["about-founder-front", "About: Founder's Story photo (Cherie and I'Lexsis)", "", ""],
     ["adult-main", "Adult Programming: main photo", "", ""],
     ["youth-main", "Youth (K-15) and Families: main photo", "", ""],
     ["sponsor", "Get Involved: Become a Sponsor photo", "", ""],
@@ -57,10 +56,13 @@ function setupContentSheet() {
   widths(photos, [170, 380, 380, 380]);
 
   const text = makeTab(book, "Text", ["Key", "Where it shows", "Text"], [
-    ["home-tagline", "Home: the script line under the big title (now: Your Recipe for Healing)", ""],
+    ["home-tagline", "Home: the script line under the big title (now: Learn. Grow. Engage. Heal.)", ""],
     ["founder-1", "About: Founder's Story, first paragraph", ""],
     ["founder-2", "About: Founder's Story, second paragraph", ""],
     ["founder-3", "About: Founder's Story, third paragraph", ""],
+    ["founder-4", "About: Founder's Story, fourth paragraph (highlighted)", ""],
+    ["founder-5", "About: Founder's Story, fifth paragraph", ""],
+    ["founder-6", "About: Founder's Story, last paragraph (highlighted)", ""],
   ]);
   lockColumns(text, 2);
   widths(text, [130, 420, 700]);

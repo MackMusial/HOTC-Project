@@ -31,6 +31,17 @@ As of 2026-11-22. Covers what makes the site run after launch: the contact form,
 
 Walkthroughs go one step at a time: give one step, then wait for Mack to say it's done.
 
+## Client change list (2026-11-30 pass)
+
+Done: Founder's Story replaced with the 11/29 version (ribbon-cutting photo with Cherie and a man removed), click-to-open definitions for Learn/Grow/Engage/Heal on About (home "Learn More" buttons open them), Adult Programming services as description boxes like Youth, Youth page no longer calls the program "Your Recipe for Healing", and a "Your Recipe for Healing" YouTube channel section (Youth page) plus YouTube links in the header, footer and Contact page. Home tagline is now "Learn. Grow. Engage. Heal." (the old one is now the YouTube channel's name).
+
+Still open:
+- **Sponsorship form:** the client sent a `file:///media/fuse/drivefs-…` path, which is a file on their Chromebook, not a link. Ask them to put `HOTC_Updated_Sponsorship_Donation_Form.pdf` in the shared Drive folder, then save it over `assets/docs/HOTC-Sponsorship-Form.pdf`.
+- **Facebook / Instagram / YouTube links:** couldn't be checked from the build environment (those sites are blocked there). Click each one on the live site.
+- **Heal photo:** still the crop from the program flyer. Replace with a real photo of a diverse family when the client sends one.
+- **Pending from client:** short bio (the 11/29 Founder's Story may cover it), board photos, new photos.
+- Draft wording to review: Adult service descriptions, core-value definitions.
+
 ## Status
 
 | Piece | Code | Waiting on |
@@ -79,7 +90,7 @@ Page layout, colors, new pages and any wording not listed above stay with the de
 **Known risk:** the Drive image URL (`lh3.googleusercontent.com/d/<id>`) isn't an official Google API. If it stops working, photos fall back to the built-in ones, and the fix is one line in `driveImage()` in `js/content.js`.
 
 ### 4. Newsletter: MailerLite
-1. Create the account. **Blocker:** MailerLite won't send from a @gmail.com address. Set up an address on their domain (e.g. news@heartofthecity989.com) and add MailerLite's SPF/DKIM records at GoDaddy. Confirm the exact requirement in MailerLite's sender settings.
+1. Create the account. MailerLite won't send from a @gmail.com address, so use **news@heartofthecity989.com** (created by the center, 2026-11-29) as the sender, and add MailerLite's SPF/DKIM records at GoDaddy. Confirm the exact requirement in MailerLite's sender settings.
 2. Forms > Embedded forms > "Website sign-up", with double opt-in on. Copy the `<form action="…">` URL into `NEWSLETTER_ENDPOINT`.
 3. Use 4790 Gratiot Rd. as the mailing address for the email footer.
 4. Check the current free-plan limits on mailerlite.com/pricing before telling the center it's free. Apply for the nonprofit discount only if they need a paid plan.
@@ -114,7 +125,7 @@ Linked in the header, the footer and on the Contact page. Checked 2026-11-22:
 
 ## Needed from the center
 - [x] Their Google account, to share the folder (yourrecipe4healing@gmail.com, shared 2026-11-22)
-- [ ] A domain email address for the newsletter, or permission to set one up
+- [x] A domain email address for the newsletter (news@heartofthecity989.com, 2026-11-29)
 - [ ] GoDaddy access, for the DNS records
 - [ ] An updated Instagram bio, and new posts
 - [ ] Biography, board photos and names, the Heal family photo, the updated sponsorship form, and new photos (these can go straight into the shared folder)
